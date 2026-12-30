@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netmusic-player"
+version = "0.1.0"
+description = "Local music library manager, audio publisher and print-sheet tool for the NetMusic Minecraft mod."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "argon2-cffi>=23.1",
+    "mutagen>=1.47",
+    "tomli-w>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+netmusic-player = "netmusic_player.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["netmusic_player*"]
+
+[tool.setuptools.package-data]
+netmusic_player = ["static/**/*", "static/admin/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
